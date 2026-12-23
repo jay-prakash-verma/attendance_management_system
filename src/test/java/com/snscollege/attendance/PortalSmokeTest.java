@@ -44,7 +44,16 @@ class PortalSmokeTest {
         mvc.perform(get("/login/admin"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("data-theme-toggle")))
+                .andExpect(content().string(containsString("/css/style.css")))
+                .andExpect(content().string(containsString("/css/portal.css")))
                 .andExpect(content().string(not(containsString("Teacher report"))));
+
+        mvc.perform(get("/css/style.css"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString(":root")));
+        mvc.perform(get("/css/portal.css"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString(".login-card form")));
 
         mvc.perform(get("/login/teacher"))
                 .andExpect(status().isOk())

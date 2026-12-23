@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${role} + ' login - SNS College'">Login</title>
+    <th:block th:replace="~{fragments :: headAssets}"></th:block>
+</head>
+<body>
+<header class="navbar">
+    <div class="logo"><img src="/logo.png" class="nav-logo" alt="SNS College logo">SNS College Jehanabad</div>
+    <nav class="d-flex align-items-center gap-3">
+        <a class="nav-link" href="/">Home</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" aria-pressed="true">Light theme</button>
+    </nav>
+</header>
+<main class="main">
+    <section class="login-card">
+        <h1 class="title" th:text="${#strings.capitalize(role)} + ' Login'">Login</h1>
+        <p class="subtitle">Attendance Management System</p>
+        <p class="message error" th:if="${error}" th:text="${error}"></p>
+        <form method="post" th:action="@{/login/{role}(role=${role})}">
+            <label class="login-label" for="identifier" th:text="${identifierLabel}">ID</label>
+            <input id="identifier" class="input-box" name="identifier" th:placeholder="${identifierLabel}"
+                   autocomplete="username" required autofocus>
+            <p class="login-hint" th:if="${role == 'teacher'}">Sign in with your Teacher ID or registered mobile number.</p>
+            <p class="login-hint" th:if="${role == 'student'}">Use your registered mobile number or email address.</p>
+            <label class="login-label" for="password">Password</label>
+            <input id="password" class="input-box" name="password" type="password" placeholder="Password"
+                   autocomplete="current-password" required>
+            <button class="login-btn" type="submit">Login</button>
+        </form>
+        <p class="login-switch" th:if="${role == 'teacher'}">Student? <a href="/login/student">Login here</a></p>
+        <p class="login-switch" th:if="${role == 'student'}">Teacher? <a href="/login/teacher">Login here</a></p>
+    </section>
+</main>
+<th:block th:replace="~{fragments :: themeScript}"></th:block>
+</body>
+</html>

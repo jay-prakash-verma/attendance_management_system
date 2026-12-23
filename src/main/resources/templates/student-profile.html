@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" href="C:\Users\JAYP1\OneDrive\Desktop\att\attendance_management_system\src\main\resources\static\css\style.css">
+<link rel="stylesheet" href="C:\Users\JAYP1\OneDrive\Desktop\att\attendance_management_system\src\main\resources\static\css\portal.css">
+
+
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Profile</title><th:block th:replace="~{fragments :: headAssets}"></th:block>
+</head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main class="page narrow">
+    <div th:replace="~{fragments :: messages}"></div>
+    <h1>Student Profile</h1>
+    <form class="panel form-grid" method="post" action="/student/profile">
+        <label>Student ID<input class="input-box" th:value="${student.student_id}" readonly></label>
+        <label>Roll Number<input class="input-box" th:value="${student.roll_number}" readonly></label>
+        <label>Name<input class="input-box" name="name" th:value="${student.name}" required></label>
+        <label>Mobile Number<input class="input-box" name="mobileNumber" th:value="${student.mobile_number}"></label>
+        <label>Father Name<input class="input-box" name="fatherName" th:value="${student.father_name}"></label>
+        <label>Mother Name<input class="input-box" name="motherName" th:value="${student.mother_name}"></label>
+        <label>Email<input class="input-box" type="email" name="email" th:value="${student.email_id}"></label>
+        <label>Date of Birth<input class="input-box" type="date" name="dateOfBirth" th:value="${student.date_of_birth}"></label>
+        <label class="full">Address<textarea class="input-box" name="address" th:text="${student.address}"></textarea></label>
+        <label class="full">New Password <small>(leave blank to keep the current password)</small><input class="input-box" type="password" name="password" autocomplete="new-password"></label>
+        <div class="full"><button class="login-btn" type="submit">Save Changes</button></div>
+    </form>
+</main>
+</body>
+</html>

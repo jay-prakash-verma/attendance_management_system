@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mark Attendance</title><th:block th:replace="~{fragments :: headAssets}"></th:block>
+    <link rel="stylesheet" href="C:\Users\JAYP1\OneDrive\Desktop\att\attendance_management_system\src\main\resources\static\css\style.css">
+<link rel="stylesheet" href="C:\Users\JAYP1\OneDrive\Desktop\att\attendance_management_system\src\main\resources\static\css\portal.css">
+
+
+</head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main class="page narrow">
+    <div th:replace="~{fragments :: messages}"></div>
+    <h1>Mark Attendance</h1>
+    <section class="panel">
+        <p th:if="${alreadyMarked}">Today's attendance has already been marked.</p>
+        <div th:unless="${alreadyMarked}">
+            <p>Allow camera access, capture a clear selfie, then submit it to record today's attendance.</p>
+            <video id="camera" class="camera-view" autoplay playsinline></video>
+            <canvas id="canvas" class="camera-view" hidden></canvas>
+            <div class="quick-links">
+                <button class="button" id="capture" type="button">Capture Photo</button>
+                <button class="button secondary" id="retake" type="button" hidden>Retake</button>
+            </div>
+            <form method="post" action="/teacher/camera" id="attendance-form">
+                <input type="hidden" name="image" id="image">
+                <button class="login-btn" id="submit" type="submit" disabled>Submit Attendance</button>
+            </form>
+            <p class="message error" id="camera-error" hidden>Unable to access the camera. Allow camera permission and try again.</p>
+        </div>
+    </section>
+</main>
+<script>
+    (async function () {
+        const video = document.getElementById('camera');
+        if (!video) return;
+        const error = document.getElementById('camera-error');
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({video: true, audio: false});
+            video.srcObject = stream;
+            document.getElementById('capture').addEventListener('click', function () {
+                const canvas = document.getElementById('canvas');
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                canvas.getContext('2d').drawImage(video, 0, 0);
+                document.getElementById('image').value = canvas.toDataURL('image/png');
+                canvas.hidden = false;
+                video.hidden = true;
+                document.getElementById('capture').hidden = true;
+                document.getElementById('retake').hidden = false;
+                document.getElementById('submit').disabled = false;
+            });
+            document.getElementById('retake').addEventListener('click', function () {
+                document.getElementById('canvas').hidden = true;
+                video.hidden = false;
+                document.getElementById('capture').hidden = false;
+                this.hidden = true;
+                document.getElementById('submit').disabled = true;
+                document.getElementById('image').value = '';
+            });
+            document.getElementById('attendance-form').addEventListener('submit', function () {
+                stream.getTracks().forEach(track => track.stop());
+            });
+        } catch (e) {
+            error.hidden = false;
+        }
+    }());
+</script>
+</body>
+</html>

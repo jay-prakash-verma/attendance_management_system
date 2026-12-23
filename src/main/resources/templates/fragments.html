@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <link rel="stylesheet" href="C:\Users\JAYP1\OneDrive\Desktop\att\attendance_management_system\src\main\resources\static\css\style.css">
+<link rel="stylesheet" href="C:\Users\JAYP1\OneDrive\Desktop\att\attendance_management_system\src\main\resources\static\css\portal.css">
+
+
+    </head>
+<body>
+<th:block th:fragment="headAssets">
+    <link rel="stylesheet" th:href="@{/css/style.css(v='20261223')}">
+    <link rel="stylesheet" th:href="@{/css/portal.css(v='20261223')}">
+</th:block>
+
+<th:block th:fragment="themeScript">
+    <script th:src="@{/js/theme.js}" defer></script>
+</th:block>
+
+<header th:fragment="nav" class="navbar">
+    <div class="logo">
+        <img src="/logo.png" class="nav-logo" alt="SNS College logo">
+        SNS College Jehanabad
+    </div>
+    <nav class="nav-links">
+        <span th:if="${displayName != null}" th:text="'Welcome, ' + ${displayName}"></span>
+        <a th:if="${role == 'admin'}" href="/admin">Dashboard</a>
+        <a th:if="${role == 'admin'}" href="/admin/teachers">Teachers</a>
+        <a th:if="${role == 'admin' or role == 'teacher'}" href="/students">Students</a>
+        <a th:if="${role == 'admin'}" href="/reports/teachers">Teacher report</a>
+        <a th:if="${role == 'admin' or role == 'teacher'}" href="/reports/students">Student report</a>
+        <a th:if="${role == 'teacher'}" href="/teacher">Dashboard</a>
+        <a th:if="${role == 'student'}" href="/student">Dashboard</a>
+        <a th:if="${role == 'student'}" href="/student/profile">Profile</a>
+        <a th:if="${role != null}" href="/logout">Logout</a>
+        <a th:if="${role == null}" href="/login/admin">Admin</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" aria-pressed="true">Light theme</button>
+    </nav>
+</header>
+<th:block th:replace="~{fragments :: themeScript}"></th:block>
+
+<div th:fragment="messages">
+    <p class="message success" th:if="${success}" th:text="${success}"></p>
+    <p class="message error" th:if="${error}" th:text="${error}"></p>
+</div>
+</body>
+</html>

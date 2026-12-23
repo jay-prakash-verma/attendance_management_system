@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${formTitle}">Teacher</title><th:block th:replace="~{fragments :: headAssets}"></th:block>
+</head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main class="page narrow">
+    <div th:replace="~{fragments :: messages}"></div>
+    <h1 th:text="${formTitle}">Teacher</h1>
+    <form class="panel form-grid" method="post" th:action="${formAction}">
+        <label>Teacher ID<input class="input-box" name="teacherId" th:value="${teacher['teacher_id']}" required inputmode="numeric"></label>
+        <label>Name<input class="input-box" name="name" th:value="${teacher['name']}" required></label>
+        <label>Department<input class="input-box" name="department" th:value="${teacher['dept']}" required></label>
+        <label>Mobile Number<input class="input-box" name="mobileNumber" th:value="${teacher['mobile_number']}"></label>
+        <label class="full">Password <small th:if="${teacher['teacher_id'] != null}">(leave blank to keep current password)</small>
+            <input class="input-box" name="password" type="password" th:required="${teacher['teacher_id'] == null}" autocomplete="new-password">
+        </label>
+        <div class="full"><button class="login-btn" type="submit">Save Teacher</button></div>
+    </form>
+</main>
+</body>
+</html>

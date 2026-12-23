@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Attendance Report</title><th:block th:replace="~{fragments :: headAssets}"></th:block>
+</head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main class="page">
+    <h1>Student Attendance Report</h1>
+    <form class="filters panel" method="get" action="/reports/students">
+        <input class="input-box" name="search" th:value="${search}" placeholder="Search name, roll number, or ID">
+        <input class="input-box" type="month" name="month" th:value="${month}">
+        <select class="input-box" name="status">
+            <option value="">All statuses</option><option value="Present" th:selected="${status == 'Present'}">Present</option>
+            <option value="Absent" th:selected="${status == 'Absent'}">Absent</option>
+        </select>
+        <button class="button" type="submit">Filter</button><a class="button secondary" href="/reports/students">Reset</a>
+    </form>
+    <section class="panel table-wrap">
+        <table><thead><tr><th>Student ID</th><th>Roll Number</th><th>Name</th><th>Date</th><th>Status</th><th>Remarks</th></tr></thead><tbody>
+        <tr th:each="record : ${records}">
+            <td th:text="${record.student_id}"></td><td th:text="${record.roll_number}"></td><td th:text="${record.name}"></td>
+            <td th:text="${record.attendance_date} ?: '-'"></td><td th:text="${record.status} ?: '-'"></td><td th:text="${record.remarks} ?: '-'"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(records)}"><td colspan="6">No student attendance records found.</td></tr>
+        </tbody></table>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Teacher Dashboard</title><th:block th:replace="~{fragments :: headAssets}"></th:block>
+</head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main class="page">
+    <div th:replace="~{fragments :: messages}"></div>
+    <h1>Teacher Dashboard</h1>
+    <section class="panel">
+        <h2>Today's Attendance</h2>
+        <p th:if="${today == null}">Your attendance has not been marked today.</p>
+        <p th:if="${today != null}">Attendance marked: <strong th:text="${today.status}">Present</strong></p>
+        <a th:if="${today == null}" class="button" href="/teacher/camera">Mark attendance with selfie</a>
+    </section>
+    <section class="panel">
+        <h2>Your Attendance Report</h2>
+        <div class="table-wrap">
+            <table><thead><tr><th>Date</th><th>Entry time</th><th>Status</th></tr></thead>
+                <tbody>
+                <tr th:each="record : ${records}">
+                    <td th:text="${record.date}"></td><td th:text="${record.time}"></td><td th:text="${record.status}"></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(records)}"><td colspan="3">No attendance records found.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <section class="quick-links">
+        <a class="button" href="/students/new">Add Student</a>
+        <a class="button" href="/students">Manage Students</a>
+        <a class="button" href="/reports/students">Student Attendance Report</a>
+    </section>
+</main>
+</body>
+</html>

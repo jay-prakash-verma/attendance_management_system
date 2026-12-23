@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+
+
+
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manage Teachers</title><th:block th:replace="~{fragments :: headAssets}"></th:block>
+</head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main class="page">
+    <div th:replace="~{fragments :: messages}"></div>
+    <div class="page-heading"><h1>Manage Teachers</h1><a class="button" href="/admin/teachers/new">Add Teacher</a></div>
+    <section class="panel table-wrap">
+        <table><thead><tr><th>Teacher ID</th><th>Name</th><th>Department</th><th>Mobile</th><th>Actions</th></tr></thead><tbody>
+        <tr th:each="teacher : ${teachers}">
+            <td th:text="${teacher.teacher_id}"></td><td th:text="${teacher.name}"></td>
+            <td th:text="${teacher.dept}"></td><td th:text="${teacher.mobile_number} ?: '-'"></td>
+            <td class="actions">
+                <a th:href="@{/admin/teachers/{id}/edit(id=${teacher.teacher_id})}">Edit</a>
+                <form method="post" th:action="@{/admin/teachers/{id}/delete(id=${teacher.teacher_id})}" onsubmit="return confirm('Delete this teacher and attendance records?')">
+                    <button class="link-button danger" type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(teachers)}"><td colspan="5">No teachers found.</td></tr>
+        </tbody></table>
+    </section>
+</main>
+</body>
+</html>

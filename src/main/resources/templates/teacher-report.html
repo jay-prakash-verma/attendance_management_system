@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Teacher Attendance Report</title><th:block th:replace="~{fragments :: headAssets}"></th:block>
+</head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main class="page">
+    <h1>Teacher Attendance Report</h1>
+    <form class="filters panel" method="get" action="/reports/teachers">
+        <select class="input-box" name="teacher"><option value="">All teachers</option>
+            <option th:each="teacher : ${teachers}" th:value="${teacher.teacher_id}" th:text="${teacher.name}" th:selected="${teacher.teacher_id == selectedTeacher}"></option>
+        </select>
+        <input class="input-box" type="month" name="month" th:value="${month}">
+        <button class="button" type="submit">Filter</button><a class="button secondary" href="/reports/teachers">Reset</a>
+    </form>
+    <section class="panel table-wrap">
+        <table><thead><tr><th>Date</th><th>Time</th><th>Teacher</th><th>Status</th><th>Photo</th></tr></thead><tbody>
+        <tr th:each="record : ${records}">
+            <td th:text="${record.date}"></td><td th:text="${record.time}"></td><td th:text="${record.name}"></td>
+            <td th:text="${record.status}"></td>
+            <td><a th:if="${record.photo != null}" th:href="${record.photo}" target="_blank" rel="noopener">View photo</a><span th:if="${record.photo == null}">-</span></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(records)}"><td colspan="5">No attendance records found.</td></tr>
+        </tbody></table>
+    </section>
+</main>
+</body>
+</html>

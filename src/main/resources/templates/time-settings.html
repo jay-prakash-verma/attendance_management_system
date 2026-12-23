@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Attendance Time</title><th:block th:replace="~{fragments :: headAssets}"></th:block>
+</head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main class="page narrow">
+    <div th:replace="~{fragments :: messages}"></div>
+    <h1>Set Attendance Time</h1>
+    <form class="panel" method="post" action="/admin/time">
+        <label>Teacher attendance cutoff time<input class="input-box" type="time" name="cutoffTime" th:value="${cutoffTime}" required></label>
+        <button class="login-btn" type="submit">Save Time</button>
+    </form>
+</main>
+</body>
+</html>

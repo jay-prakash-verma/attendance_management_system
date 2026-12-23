@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SNS College - Attendance Management System</title>
+    <th:block th:replace="~{fragments :: headAssets}"></th:block>
+
+</head>
+<body class="landing">
+<header class="navbar">
+    <div class="logo"><img src="/logo.png" class="nav-logo" alt="SNS College logo">SNS College, Jehanabad</div>
+    <nav class="d-flex align-items-center gap-3">
+        <a class="nav-link" href="/login/admin">Admin</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" aria-pressed="true">Light theme</button>
+    </nav>
+</header>
+<main class="landing-main">
+    <section class="login-card">
+        <h1 class="title">Attendance Management System</h1>
+        <p class="subtitle">A simple digital attendance portal for teachers and students</p>
+        <h2>Login Portal</h2>
+        <p>Select your panel to continue.</p>
+        <a class="button" href="/login/teacher">Login as Teacher</a>
+        <a class="button secondary" href="/login/student">Login as Student</a>
+        <p class="feature-list">Mark daily attendance · View attendance reports · Manage student and teacher records</p>
+    </section>
+</main>
+<footer class="footer">© 2026 SNS College Jehanabad | Attendance Management System</footer>
+<th:block th:replace="~{fragments :: themeScript}"></th:block>
+</body>
+</html>

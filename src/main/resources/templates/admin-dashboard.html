@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Dashboard</title><th:block th:replace="~{fragments :: headAssets}"></th:block>
+</head>
+<body>
+<div th:replace="~{fragments :: nav}"></div>
+<main class="page">
+    <div th:replace="~{fragments :: messages}"></div>
+    <h1>Admin Dashboard</h1>
+    <p>Attendance overview for today</p>
+    <section class="stats">
+        <article class="stat"><span>Total Teachers</span><strong th:text="${summary.teachers}">0</strong></article>
+        <article class="stat"><span>Total Students</span><strong th:text="${summary.students}">0</strong></article>
+        <article class="stat"><span>Teachers Present</span><strong th:text="${summary.present}">0</strong></article>
+        <article class="stat"><span>Teachers Absent</span><strong th:text="${summary.absent}">0</strong></article>
+    </section>
+    <section class="quick-links">
+        <a class="button" href="/admin/teachers/new">Add Teacher</a>
+        <a class="button" href="/admin/teachers">Manage Teachers</a>
+        <a class="button" href="/students/new">Add Student</a>
+        <a class="button" href="/students">Manage Students</a>
+        <a class="button" href="/reports/teachers">Teacher Attendance Report</a>
+        <a class="button" href="/reports/students">Student Attendance Report</a>
+        <a class="button" href="/admin/time">Set Attendance Time</a>
+    </section>
+</main>
+</body>
+</html>
